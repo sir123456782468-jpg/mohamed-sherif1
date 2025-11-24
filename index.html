@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story - ننوستي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&family=Amiri:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6a0dad; /* بنفسجي غامق للمحتوى */
+            --secondary-color: #fce4ec; /* وردي فاتح جداً للخلفية */
+            --lock-screen-bg: #ffb6c1; /* وردي متوسط لشاشة القفل */
+            --card-color: #fff; /* لون البطاقة */
+            --accent-color: #ff69b4; /* لون التوكيد (القلوب/الأزرار الوردية) */
+            --font-fancy: 'Pacifico', cursive; /* خط أنيق للعنوان */
+            --font-standard: 'Cairo', sans-serif; /* خط قياسي */
+            --font-arabic-fancy: 'Amiri', serif; /* خط عربي أنيق */
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--secondary-color);
+            margin: 0;
+            font-family: var(--font-standard);
+            overflow-x: hidden;
+            color: #333;
+        }
+
+        /* ---------------------------------- */
+        /* تصميم شاشة القفل (PASSWORD SCREEN) */
+        /* ---------------------------------- */
+        #lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(180deg, #ffc0cb, #ff69b4);
+            z-index: 100;
+            font-family: var(--font-standard);
+        }
+
+        .lock-card {
+            background: #fff;
+            padding: 50px 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            width: 85%;
+            max-width: 380px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lock-card::before, .lock-card::after {
+            content: '💖';
+            position: absolute;
+            font-size: 3em;
+            color: rgba(255, 105, 180, 0.2);
+            z-index: 0;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .lock-card::before { top: -20px; left: -20px; animation-delay: 0s; }
+        .lock-card::after { bottom: -20px; right: -20px; animation-delay: 3s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .lock-icon-top { color: goldenrod; margin-bottom: 10px; font-size: 3em; position: relative; z-index: 1;}
+        .lock-card h2 { font-family: var(--font-fancy); font-size: 3em; color: var(--accent-color); margin-bottom: 20px; position: relative; z-index: 1; }
+        .unlock-text { font-family: var(--font-fancy); color: var(--accent-color); font-size: 1.5em; margin-top: -10px; margin-bottom: 20px; position: relative; z-index: 1; }
+        
+        .lock-card input[type="password"] {
+            width: calc(100% - 30px); padding: 18px 15px; margin: 15px 0; border: 2px solid var(--accent-color);
+            border-radius: 12px; text-align: center; font-size: 1.3em; outline: none; transition: border-color 0.3s, box-shadow 0.3s; position: relative; z-index: 1;
+        }
+
+        .lock-card button {
+            background: linear-gradient(45deg, #ff69b4, #ff1493); color: white; border: none; padding: 15px 40px;
+            border-radius: 30px; font-size: 1.4em; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 15px; position: relative; z-index: 1; box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
+        }
+
+        .lock-card button:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(255, 105, 180, 0.6); }
+
+        /* ---------------------------------- */
+        /* تصميم المحتوى الأساسي (MAIN CONTENT) */
+        /* ---------------------------------- */
+        .container {
+            width: 90%; max-width: 400px; background-color: var(--secondary-color);
+            border-radius: 25px; padding: 20px; text-align: center; opacity: 0;
+            transition: opacity 1s ease-in-out; box-sizing: border-box;
+        }
+
+        /* لتمكين التمرير الرأسي */
+        .scrollable-content {
+            max-height: 90vh; 
+            overflow-y: auto;
+            padding-right: 10px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-color) var(--secondary-color);
+        }
+
+        .scrollable-content::-webkit-scrollbar { width: 8px; }
+        .scrollable-content::-webkit-scrollbar-track { background: var(--secondary-color); border-radius: 10px; }
+        .scrollable-content::-webkit-scrollbar-thumb { background-color: var(--accent-color); border-radius: 10px; border: 2px solid var(--secondary-color); }
+
+        h1 { font-family: var(--font-arabic-fancy); color: var(--primary-color); font-size: 2.5em; margin-bottom: 15px; font-weight: bold; }
+
+        .card {
+            background: var(--card-color); padding: 25px; margin-bottom: 20px;
+            border-radius: 18px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(106, 13, 173, 0.1);
+        }
+
+        .card-title { font-family: var(--font-arabic-fancy); font-size: 1.8em; color: var(--primary-color); margin-bottom: 15px; font-weight: bold; }
+        .message p { font-size: 1.1em; color: #555; line-height: 1.8; margin: 10px 0; }
+        .heart-icon { color: var(--accent-color); font-size: 1.2em; }
+        
+        /* مشغل الصوت (MP3 Player) */
+        .audio-player-container {
+            padding: 15px 0;
+        }
+        .audio-player-container audio {
+            width: 100%;
+            outline: none;
+            /* لتلوين المشغل قليلاً ليناسب التصميم */
+            filter: sepia(20%) saturate(70%) hue-rotate(250deg) brightness(100%) contrast(90%);
+        }
+        
+        .music-details { margin-top: 10px; color: var(--primary-color); font-size: 1.1em; font-weight: bold; }
+
+        /* زر التالي (NEXT Button) */
+        .next-card { display: flex; justify-content: center; padding: 20px; }
+
+        .next-button {
+            display: flex; align-items: center; justify-content: center;
+            background: var(--primary-color); color: white;
+            padding: 10px 30px; border-radius: 25px;
+            font-size: 1.5em; font-weight: bold; text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px rgba(106, 13, 173, 0.5);
+            width: fit-content;
+        }
+
+        .next-button:hover { transform: translateY(-2px); background: #5a099d; box-shadow: 0 8px 20px rgba(106, 13, 173, 0.7); }
+        .next-button .heart-icon-small { color: white; font-size: 1em; margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+    <div id="lock-screen">
+        <div class="lock-card">
+            <div class="lock-icon-top">🔒</div>
+            <h2>Enter Password</h2>
+            <div class="unlock-text">💖 Unlock 💖</div>
+            <input type="password" id="password-input" placeholder="كلمة المرور">
+            <button onclick="unlockContent()">دخول <span class="heart-icon">💖</span></button>
+            <p id="error-message"></p>
+        </div>
+    </div>
+    
+    <div class="container" id="main-content">
+        <div class="scrollable-content">
+            
+            <h1>💖 Our Story - ننوستي 💖</h1>
+
+            <div class="card">
+                <div class="card-title">🎧 Pov: Our Memories</div>
+                <div class="audio-player-container">
+                    <audio id="music-player" controls loop>
+                        <source src="https://serv100.albumaty.com/dl/3en/amr-diab/albums/shoft-elayam/06._Mosh_Gedeed.mp3" type="audio/mp3">
+                        متصفحك لا يدعم تشغيل ملفات الصوت.
+                    </audio>
+                </div>
+                <div class="music-details">مش جديد - عمرو دياب</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span class="heart-icon">💌</span> رسالتي إلى ننوستي الحلوة</div>
+                <div class="message">
+                    <p>ننوستي الحلوه، شكراً على كل لحظة عشتها معك.</p>
+                    <p>أشكرك على كل لحظة يا نانسي.</p>
+                    <p>ثانك يو من قلبي 🙈</p>
+                    <p>لقد فعلت كل ذلك من قلبي لك.</p>
+                    <p>أتمنى أن تقبليها مني يا نانسي.</p>
+                </div>
+            </div>
+            
+            <div class="next-card">
+                <a href="photos.html" class="next-button">
+                    <span class="heart-icon-small">🌸</span> Next <span class="heart-icon-small">💜</span>
+                </a>
+            </div>
+
+            <div style="height: 50px;"></div> 
+
+        </div>
+    </div>
+
+    <script>
+        const CORRECT_PASSWORD = "love"; // كلمة المرور الصحيحة
+
+        function unlockContent() {
+            const input = document.getElementById('password-input').value;
+            const errorMessage = document.getElementById('error-message');
+            const lockScreen = document.getElementById('lock-screen');
+            const mainContent = document.getElementById('main-content');
+            const musicPlayer = document.getElementById('music-player');
+
+            if (input.toLowerCase() === CORRECT_PASSWORD) {
+                // 1. إخفاء شاشة القفل وإظهار المحتوى
+                lockScreen.style.display = 'none';
+                mainContent.style.opacity = '1';
+
+                // 2. محاولة تشغيل الأغنية تلقائياً
+                // بما أن المستخدم ضغط على زر (تفاعل)، فإن المتصفحات تسمح بالتشغيل
+                musicPlayer.play().catch(error => {
+                    // في حالة فشل التشغيل (نادر الحدوث بعد تفاعل المستخدم)
+                    console.log("Failed to autoplay the music: ", error);
+                });
+                
+            } else {
+                errorMessage.textContent = "كلمة المرور غير صحيحة، حاول مرة أخرى.";
+            }
+        }
+    </script>
+</body>
+</html>

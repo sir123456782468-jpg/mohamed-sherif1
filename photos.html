@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ذكرياتنا الجميلة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6a0dad; 
+            --secondary-color: #fce4ec; 
+            --card-color: #fff;
+            --accent-color: #ff69b4;
+            --font-arabic-fancy: 'Amiri', serif;
+        }
+
+        body {
+            background: var(--secondary-color);
+            margin: 0;
+            padding: 40px 20px;
+            font-family: 'Cairo', sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: var(--font-arabic-fancy);
+            color: var(--primary-color);
+            font-size: 2.8em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .photo-card {
+            background: var(--card-color);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 350px; 
+            object-fit: cover; 
+            display: block;
+        }
+
+        .photo-card p {
+            font-family: var(--font-arabic-fancy);
+            padding: 15px 10px;
+            margin: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.1em;
+            background: #f8f0ff;
+        }
+
+        .back-button-container {
+            margin-top: 50px;
+        }
+
+        .back-button {
+            background: var(--accent-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.2em;
+            transition: background 0.3s;
+        }
+
+        .back-button:hover {
+            background: #d13a82;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>✨ ذكرياتنا الجميلة معاً ✨</h1>
+
+    <div class="photo-grid">
+        
+        <div class="photo-card">
+            <img src="unnamed.JPG" alt="بداية الحكاية">
+            <p>بداية الحكاية.</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="unnamed (1).JPG" alt="صورة التكريم">
+            <p>لحظات لا تُنسى من الفرح.</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="unnamed (2).JPG" alt="صورة البحر">
+            <p>صيفنا معاً على الشاطئ.</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="unnamed (3).JPG" alt="صورة الحديقة">
+            <p>أجمل الأوقات الهادئة.</p>
+        </div>
+        
+    </div>
+
+    <div class="back-button-container">
+        <a href="index.html" class="back-button">العودة للرسالة 💌</a>
+    </div>
+
+</body>
+</html>
